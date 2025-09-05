@@ -1,0 +1,20 @@
+# Core Flask components
+flask==2.3.3
+flask-cors==4.0.0
+
+# Environment variable loading
+python-dotenv==1.0.0
+
+# AI/ML components  
+openai-whisper==20231117
+requests==2.31.0
+
+# Text-to-Speech
+coqui-tts==0.21.1
+
+# SQLite is built into Python, but you might want these for advanced features
+sqlalchemy==2.0.23  # Optional: For ORM features later
+
+# Production recommendations (uncomment for production):
+# gunicorn==21.2.0
+# redis==5.0.0

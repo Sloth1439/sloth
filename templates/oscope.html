@@ -1,0 +1,19 @@
+<!-- templates/oscilloscope.html -->
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Oscilloscope</title>
+  <style>
+    body { background: #000; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+    .back-btn {
+      position: absolute; top: 20px; left: 20px;
+      background: white; color: black; font-size: 1.2rem;
+      padding: 0.5rem 1rem; border-radius: 8px; border: none;
+    }
+  </style>
+</head>
+<body>
+  <button class="back-btn" onclick="window.location.href='/'">&lt;</button>
+  <img src="/video" width="480" height="480" onerror="this.alt='Failed to load video stream'" />
+</body>
+</html>

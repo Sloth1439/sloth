@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Chat AI</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="logo">🎤</div>
+        <h1>Voice Chat AI</h1>
+        <p class="subtitle">Speak naturally with Local Whisper + Claude API</p>
+        
+        <div class="server-status" id="serverStatus">
+            <strong>Checking server connection...</strong>
+            <div class="status-indicator" id="statusIndicator">⏳</div>
+        </div>
+
+        <button class="btn" id="startBtn" style="display: none;">
+            Start Voice Chat
+        </button>
+
+        <div class="chat-container" id="chatContainer">
+            <div class="chat-messages" id="chatMessages">
+                <div class="message ai-message">
+                    Hi! I'm Claude. Press and hold the microphone button to speak!
+                </div>
+            </div>
+            
+            <div class="controls">
+                <button class="record-btn" id="recordBtn">🎤</button>
+            </div>
+        </div>
+
+        <div class="voice-controls" id="voiceControls">
+            <div class="voice-selector">
+                <label for="voiceSelect">Voice:</label>
+                <select id="voiceSelect"></select>
+            </div>
+            <div class="voice-sliders">
+                <div class="slider-group">
+                    <label for="rateSlider">Speed:</label>
+                    <input type="range" id="rateSlider" min="0.5" max="2.0" step="0.1" value="1.0">
+                    <span id="rateValue">1.0x</span>
+                </div>
+                <div class="slider-group">
+                    <label for="pitchSlider">Pitch:</label>
+                    <input type="range" id="pitchSlider" min="0.5" max="2.0" step="0.1" value="1.0">
+                    <span id="pitchValue">1.0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="status" id="status" style="display: none;"></div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

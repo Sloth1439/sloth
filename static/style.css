@@ -1,0 +1,428 @@
+/* style.css */
+
+:root { --app-font: 'OCR A Std', 'OCR A', 'OCR-A', 'OCR A Extended', monospace; }
+    html, body { font-family: var(--app-font); }
+    button, input, select, textarea { font-family: inherit; }
+    .section-box {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        margin: auto;
+        margin-top: 20px;
+        margin-bottom: 20px;
+        padding: 20px;
+        background: #ffffff;
+        border-radius: 8px;
+        width: 50%;
+    }
+    /* Navbar styles */
+    .navbar {
+      width: 95%;
+      background-color: #ffffff;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 16px; /* Use gap for spacing between buttons */
+      /* Center the navbar container horizontally */
+      margin: 20px auto;
+    }
+    .navbar .dropdown {
+      position: relative;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .navbar .dropbtn {
+      background-color: #ffffff;
+      color: white;
+      font-size: 16px;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .navbar .dropbtn img {
+      height: 40px;
+      width: auto;
+      vertical-align: middle;
+      display: inline-block;
+    }
+
+    .navbar .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: #f9f9f9;
+      min-width: 260px;
+      box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+      z-index: 1;
+      padding: 12px 16px;
+      color: #222;
+      border-radius: 0 0 8px 8px;
+      margin-top: 0;
+      top: 100%;
+      left: 0;
+    }
+    .navbar .dropdown:hover .dropdown-content,
+    .navbar .dropdown:focus-within .dropdown-content {
+      display: block;
+    }
+    .navbar ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .navbar li {
+      margin-bottom: 6px;
+    }
+    .navbar button.minor-button {
+      margin-bottom: 8px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .navbar .volume input[type="range"] {
+      accent-color: #444;
+      height: 4px;
+    }
+    .navbar .volume img {
+      display: inline-block;
+    }
+    /* Custom download list styles */
+    .download-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        max-height: 200px;
+        overflow-y: auto;
+        background: #fff;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+    }
+    .download-list li {
+        padding: 8px 12px;
+        cursor: pointer;
+        border-bottom: 1px solid #eee;
+    }
+    .download-list li:hover {
+        background-color: #ffffff;
+    }
+    /* Make links inside lists look like plain text (inherit color, no default blue/underline) */
+    .download-list a,
+    .youtube-results a {
+        color: inherit;
+        text-decoration: none;
+    }
+    .download-list a:visited,
+    .youtube-results a:visited {
+        color: inherit;
+    }
+    .download-list a:hover,
+    .youtube-results a:hover {
+        text-decoration: underline;
+    }
+    #aiChat .ai-input-wrapper button:hover img {
+        filter: brightness(0.8);
+    }
+
+body {
+    font-family: sans-serif;
+    text-align: center;
+    background: #ffffff;
+    color: #000000;
+    margin: 0;
+    padding: 0;
+}
+
+h1, h2, h3 {
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.button {
+    margin: 10px;
+    padding: 20px;
+    font-size: 24px;
+    background: #ffffff;
+    color: rgb(0, 0, 0);
+    border: 2px solid white;
+    cursor: pointer;
+}
+
+.button:hover {
+    background: #6da2da;
+}
+
+.selected {
+    background: #77b0ed !important;
+}
+
+.youtube-search {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 600px;
+    text-align: left;
+}
+
+#searchResults {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 200px;
+    overflow-y: auto;
+    background: #fff;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+#searchResults li {
+    padding: 8px 12px;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+}
+#searchResults li:hover {
+    background-color: #ffffff;
+}
+
+#downloadProgress {
+    margin-top: 10px;
+}
+
+#videoSelect, #piVolume {
+    margin-top: 0.5rem;
+    padding: 0.5rem;
+    font-size: 1rem;
+}
+
+#bluetoothDevices li,
+#pairedDevices li {
+    padding: 5px 0;
+}
+
+#aiChat {
+    margin-top: 2rem;
+}
+
+#aiChat .ai-input-wrapper {
+    display: flex;
+    align-items: center;
+    background-color: #e0e0e0;
+    border-radius: 20px;
+    padding: 0 5px;
+}
+
+#aiChat input[type="text"] {
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    border-radius: 20px;
+    background-color: #e0e0e0;
+    border: none;
+    flex: 1;
+    outline: none;
+    /* Remove fixed width/max-width for flexible sizing */
+    width: auto;
+    max-width: none;
+    min-width: 0;
+}
+
+#aiChat button {
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    height: 2.5rem;
+    /* match input height if necessary */
+    border-radius: 0 20px 20px 0;
+    /* Remove margin-left so button sits flush with input */
+    margin-left: 0;
+    /* Small left/right padding for internal spacing */
+}
+
+#aiResponse {
+    margin-top: 10px;
+    padding: 10px;
+    background: #222;
+    color: #fff;
+    min-height: 3rem;
+}
+
+/* Utility */
+.hidden {
+    display: none !important;
+}
+
+.bluetooth-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.bluetooth-controls button {
+    margin-right: 10px;
+}
+
+.bluetooth-controls ul {
+    list-style-type: none;
+    padding-left: 0;
+    margin: 0 10px;
+}
+
+.minor-button {
+    align-items: center;
+    background-color: #fff;
+    border-radius: 12px;
+    color: #121212;
+    cursor: pointer;
+    display: inline-flex;
+    flex: 1 1 auto;
+    font-family: Inter,sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    justify-content: center;
+    line-height: 1;
+    margin: 0;
+    outline: none;
+    padding: 1rem 1.2rem;
+    text-align: center;
+    text-decoration: none;
+    transition: box-shadow .2s,-webkit-box-shadow .2s;
+    white-space: nowrap;
+    border: 0;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+  }
+  
+.minor-button:hover {
+    background-color: #cccccc;
+}
+
+.ai-chat-container {
+    margin: 0 auto;
+    margin-bottom: 20px;
+    width: 75%;
+}
+.slider {
+    width: 50%;
+}
+
+.two-col {
+  display: flex;
+  grid-template-columns: 45% 45%; /* each column ~45% width */
+  justify-content: center;        /* center the two columns within the page */
+  gap: 20px;                      /* space between columns */
+  align-items: start;             /* let panels size themselves */
+  width: 75%;
+  box-sizing: border-box;
+}
+
+.section-box.panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 360px;
+  width: 80%;           /* fill the grid column */
+  max-width: none;       /* remove the 50% cap */
+  box-sizing: border-box;
+  margin-left: 42.5%;
+  padding: 0;
+}
+
+/* === YouTube search form: styled like the example, but scoped === */
+
+/* Scoped reset so we don’t affect other controls */
+#youtubeSearchForm input[type="text"],
+#youtubeSearchForm input[type="submit"] {
+  margin: 0;
+  padding: 0;
+  outline: none;
+  border: none;
+  border-radius: 0;
+  vertical-align: top;
+  box-shadow: none;
+}
+
+/* Center the form and lay input + button on one line */
+#youtubeSearchForm {
+  display: inline-flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 0;              /* flush edges like the mock */
+}
+
+/* Text input */
+#youtubeSearchForm input[type="text"] {
+  height: 70px;
+  width: 80%;
+  padding-left: 40px;
+  border-radius: 35px 0 0 35px;   /* pill left */
+  background: #ffffff;
+  border: 1px solid #ccc;
+  color: #000000;
+  font-size: 1.2rem;
+  font-family: "OCR A Std", monospace;
+  font-weight: 400;
+  text-align: center;
+  display: inline-block;
+  vertical-align: top;
+}
+
+/* Submit button */
+#youtubeSearchForm input[type="submit"] {
+  height: 70px;
+  width: 20%;
+  border-radius: 0 35px 35px 0;   /* pill right */
+  background: white;
+  color: rgb(255, 255, 255);
+  font-size: 1.4rem;
+  cursor: pointer;
+  display: inline-block;
+  vertical-align: top;
+}
+
+/* Subtle interactions */
+#youtubeSearchForm input[type="submit"]:hover {
+  filter: brightness(0.96);
+}
+#youtubeSearchForm input[type="text"]::placeholder {
+  color: #000000;
+}
+
+/* Optional: keep the form centered within its section-box */
+.section-box .panel__body form#youtubeSearchForm,
+.section-box form#youtubeSearchForm {
+  text-align: center;
+}
+
+/* Two-column layout for Downloads and YouTube panels */
+      .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: stretch; }
+      .section-box.panel { display: flex; flex-direction: column; min-height: 360px; }
+      .panel__header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+      .panel__body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+      .scroll-list { flex: 1; min-height: 0; overflow: auto; }
+      /* Make the YouTube search form compact and inline */
+      #youtubeSearchForm { display: flex; align-items: center; gap: 8px; margin: 0; }
+      #youtubeSearchForm input[type="text"] { flex: 1; min-width: 0; }
+      /* Compact icon-only submit for YouTube search */
+      #youtubeSearchForm .search-btn {
+        border: none;
+        width: 50px;
+        height: 38px;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+        font-size: 18px; /* for the Unicode icon */
+        border-radius: 0 19px 19px 0; /* mate with input pill */
+        min-width: 0; /* override any global button min-widths */
+        background-color: white;
+        border: 1px solid #ccc;
+      }
+      .search-btn:hover {
+          filter: brightness(0.8);
+          cursor: pointer;
+      }
+      #youtubeSearchForm input[type="text"] {
+        height: 38px;
+        border-radius: 19px 0 0 19px; /* mate with icon button */
+        padding-left: 14px;
+      }

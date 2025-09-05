@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Rotary Menu</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 2rem; background: #f9f9f9; }
+    button {
+      font-size: 1.5rem; padding: 1rem 2rem; margin: 1rem;
+      border: 2px solid #ccc; background: white; cursor: default;
+      transition: all 0.3s ease;
+    }
+    button.selected {
+      border-color: #007bff; background: #cce5ff; font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Select an option with encoder</h1>
+  <div>
+    {% for url in webpages %}
+      {% set i = loop.index0 %}
+      <button id="btn{{i}}" class="{{ 'selected' if i == selection else '' }}">
+        {{ url == 'oscilloscope' and 'Oscilloscope' or url }}
+      </button>
+    {% endfor %}
+  </div>
+   <a href="/" style="text-decoration: none;">
+    <button class="nav-btn">← Back to Main Menu</button>
+  </a>
+  <script>
+    async function fetchSelection() {
+      const res = await fetch('/rotary/selection');
+      const { selection } = await res.json();
+      document.querySelectorAll('button').forEach((btn, i) => {
+        btn.classList.toggle('selected', i === selection);
+      });
+    }
+    setInterval(fetchSelection, 5000);
+  </script>
+</body>
+</html>

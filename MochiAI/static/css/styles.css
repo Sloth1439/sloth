@@ -1,0 +1,454 @@
+/* Voice Chat AI - Consolidated Styles */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+}
+
+.logo {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+h1 {
+    color: #333;
+    margin-bottom: 10px;
+    font-size: 2rem;
+}
+
+.subtitle {
+    color: #666;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+/* Chat Interface */
+.chat-container {
+    display: none;
+    text-align: left;
+    margin-top: 30px;
+}
+
+.chat-messages {
+    background: #f8f9fa;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    min-height: 200px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.message {
+    margin-bottom: 15px;
+    padding: 10px 15px;
+    border-radius: 15px;
+    max-width: 80%;
+    word-wrap: break-word;
+}
+
+.user-message {
+    background: #007bff;
+    color: white;
+    margin-left: auto;
+}
+
+.ai-message {
+    background: #e9ecef;
+    color: #333;
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn:hover:not(:disabled) {
+    background: #0056b3;
+    transform: translateY(-2px);
+}
+
+.btn:disabled {
+    background: #6c757d;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Record Button */
+.record-btn {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #dc3545;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: white;
+    user-select: none;
+}
+
+.record-btn:hover:not(.recording) {
+    background: #c82333;
+    transform: scale(1.05);
+}
+
+.record-btn.recording {
+    background: #28a745;
+    animation: pulse 1.5s infinite;
+    transform: scale(1.1);
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(40, 167, 69, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(40, 167, 69, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(40, 167, 69, 0); }
+}
+
+/* TTS Controls */
+.tts-btn, .stop-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    padding: 0;
+    font-size: 1.5rem;
+    margin: 0 5px;
+}
+
+.tts-btn {
+    background: #28a745;
+}
+
+.tts-btn:hover {
+    background: #218838;
+}
+
+.stop-btn {
+    background: #dc3545;
+}
+
+.stop-btn:hover {
+    background: #c82333;
+}
+
+/* Voice Controls */
+.voice-controls {
+    margin-top: 20px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 15px;
+    border: 1px solid #e9ecef;
+    display: none;
+}
+
+.voice-selector {
+    margin-bottom: 15px;
+}
+
+.voice-selector label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: #333;
+}
+
+.voice-selector select {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    background: white;
+}
+
+.voice-sliders {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.slider-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.slider-group label {
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.slider-group input[type="range"] {
+    width: 100%;
+    margin-bottom: 5px;
+}
+
+.slider-group span {
+    font-size: 12px;
+    color: #666;
+    font-weight: 500;
+    min-width: 40px;
+    text-align: center;
+}
+
+/* Status Messages */
+.status {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 10px;
+    font-weight: 500;
+    display: none;
+    text-align: left;
+}
+
+.status.success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.status.error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.status.info {
+    background: #d1ecf1;
+    color: #0c5460;
+    border: 1px solid #bee5eb;
+}
+
+/* Server Status */
+.server-status {
+    background: #e1f5fe;
+    border: 1px solid #81d4fa;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.server-status strong {
+    display: block;
+    margin-bottom: 10px;
+    color: #0277bd;
+}
+
+.status-indicator {
+    font-size: 2rem;
+    margin-top: 10px;
+}
+
+.server-status.connected {
+    background: #e8f5e8;
+    border-color: #81c784;
+}
+
+.server-status.connected strong {
+    color: #2e7d32;
+}
+
+.server-status.error {
+    background: #ffebee;
+    border-color: #ef5350;
+}
+
+.server-status.error strong {
+    color: #c62828;
+}
+
+/* Accessibility */
+.btn:focus,
+.record-btn:focus,
+.api-input:focus {
+    outline: 2px solid #007bff;
+    outline-offset: 2px;
+}
+
+/* Add this to your static/css/styles.css */
+
+.audio-play-btn {
+    background: linear-gradient(135deg, #007bff, #0056b3) !important;
+    color: white !important;
+    border: none !important;
+    padding: 10px 20px !important;
+    border-radius: 25px !important;
+    cursor: pointer !important;
+    margin: 8px 0 !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    box-shadow: 0 2px 8px rgba(0,123,255,0.3) !important;
+    transition: all 0.2s ease !important;
+    display: block !important;
+    width: fit-content !important;
+    min-width: 180px !important;
+}
+
+.audio-play-btn:hover {
+    background: linear-gradient(135deg, #0056b3, #004085) !important;
+    box-shadow: 0 4px 12px rgba(0,123,255,0.4) !important;
+    transform: translateY(-1px) !important;
+}
+
+.audio-play-btn:active {
+    transform: translateY(0) !important;
+    box-shadow: 0 2px 6px rgba(0,123,255,0.2) !important;
+}
+
+.audio-play-btn:disabled {
+    background: #6c757d !important;
+    cursor: not-allowed !important;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+.system-message {
+    color: #6c757d;
+    font-style: italic;
+    font-size: 0.9em;
+    opacity: 0.8;
+    text-align: center;
+    padding: 5px;
+    margin: 5px 0;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 600px) {
+    .container {
+        padding: 20px;
+        margin: 10px;
+    }
+    
+    .logo {
+        font-size: 2.5rem;
+    }
+    
+    h1 {
+        font-size: 1.5rem;
+    }
+    
+    .subtitle {
+        font-size: 1rem;
+    }
+    
+    .record-btn {
+        width: 70px;
+        height: 70px;
+        font-size: 1.8rem;
+    }
+
+    .voice-sliders {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .voice-controls {
+        padding: 15px;
+    }
+    
+    .controls {
+        gap: 10px;
+    }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    .container {
+        background: rgba(30, 30, 30, 0.95);
+        color: #fff;
+    }
+    
+    h1 {
+        color: #fff;
+    }
+    
+    .subtitle {
+        color: #ccc;
+    }
+    
+    .chat-messages {
+        background: #2d2d2d;
+    }
+    
+    .ai-message {
+        background: #404040;
+        color: #fff;
+    }
+    
+    .api-setup {
+        background: #4a4a2e;
+        border-color: #6b6b2f;
+    }
+    
+    .api-setup strong,
+    .api-setup p {
+        color: #f4f4aa;
+    }
+    
+    .api-input {
+        background: #404040;
+        border-color: #555;
+        color: #fff;
+    }
+    
+    .voice-controls {
+        background: #2d2d2d;
+        border-color: #404040;
+    }
+    
+    .voice-selector label,
+    .slider-group label {
+        color: #fff;
+    }
+    
+    .voice-selector select {
+        background: #404040;
+        border-color: #555;
+        color: #fff;
+    }
+}
