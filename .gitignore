@@ -1,23 +1,14 @@
-# Python / Flask
 __pycache__/
 *.pyc
-*.pyo
-*.pyd
-.env
-venv/
 .venv/
-
-# macOS
+venv/
+.env
 .DS_Store
-
-# Project artifacts
 downloads/
 uploads/
 *.wav
 hume-wavs-*/
 elevenLabs.env
 hume.env
-
-# Editor
 .vscode/
 .idea/
